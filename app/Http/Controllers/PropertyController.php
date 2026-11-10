@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use PhpParser\Builder\Function_;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class PropertyController extends Controller
 {
@@ -80,6 +82,9 @@ class PropertyController extends Controller
      */
     public function destroy(Property $property)
     {
-        //
+        Gate::authorize('delete', $property);
+        Storage::disk('public')->delete($property->property_image);
+        $property->delete();
+        return redirect()->route('dashboard')->with('success', 'listing delete successfully');
     }
 }

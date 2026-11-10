@@ -53,6 +53,7 @@
 
                     <x-primary-button>Add Listing</x-primary-button>
                 </form>
+
                 @forelse ($properties as $property)
                 <div class="flex gap-4 border-b py-3">
                     <img src="{{ asset('storage/' . $property->property_image) }}"
@@ -64,11 +65,19 @@
                         <p>{{ $property->location }}</p>
                         <p>LKR {{ number_format($property->price) }}</p>
                         <p>{{ $property->created_at->format('Y-m-d') }}</p>
+
+                        <form action="{{ route('properties.destroy', $property) }}" method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this listing?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                        </form>
                     </div>
                 </div>
                 @empty
                 <p>You have no listings yet.</p>
                 @endforelse
+                
 
             </div>
         </div>
