@@ -9,6 +9,7 @@ class Property extends Model
     protected $fillable = [
         'title',
         'property_image',
+        'description',
         'location',
         'price',
         'contact_number'

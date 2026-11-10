@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Property;
 use Illuminate\Http\Request;
+use PhpParser\Builder\Function_;
 
 class PropertyController extends Controller
 {
@@ -36,7 +37,18 @@ class PropertyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'property_image' => ['required', 'image', 'mimes:jpg,jpge,png,webp', 'max:2048'],
+            'description' => ['required', 'string'],
+            'location' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'contact_number' => ['required', 'string', 'max:20'],
+        ]);
+
+        $validated['property_image'] = $request->file('property_image')->store('properties', 'public');
+        $request->user()->properties()->create($validated);
+        return redirect()->route('dashboard')->with('success', 'listing created successfully.');
     }
 
     /**
