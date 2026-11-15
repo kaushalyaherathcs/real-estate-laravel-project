@@ -34,7 +34,7 @@
                     </div>
 
                     <div>
-                        <x-input-label for="" value="Location / Address" />
+                        <x-input-label for="location" value="Location / Address" />
                         <x-text-input id="location" name="location" type="text" class="block mt-1 w-full" :value="old('location')" required />
                         <x-input-error :messages="$errors->get('location')" class="mt-2" />
                     </div>
