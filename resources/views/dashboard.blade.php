@@ -28,7 +28,7 @@
                     </div>
 
                     <div>
-                        <x-input-label for="description" value="description" />
+                        <x-input-label for="" value="description" />
                         <textarea id="description" name="description" row="3" class="block mt-1 w-full border-gray-300 rounded-md shadow-sm" required>{{ old('description') }}</textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
