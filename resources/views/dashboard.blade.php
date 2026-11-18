@@ -12,7 +12,7 @@
                 @endif
                 <h3 class="font-semibold text-lg mb-3">Add new Listing</h3>
 
-                <form action="{{ ('properties.store')}}" method="POST" enctype="multipart/form-data" class="mb-8 space-y-4">
+                <form action="{{ route('properties.store')}}" method="POST" enctype="multipart/form-data" class="mb-8 space-y-4">
                     @csrf
 
                     <div>
