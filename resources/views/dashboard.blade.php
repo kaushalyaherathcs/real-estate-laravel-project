@@ -22,7 +22,7 @@
                     </div>
 
                     <div>
-                        <x-input-label for="property_image" value="" />
+                        <x-input-label for="property_image" value="Property Image" />
                         <x-text-input id="property_image" name="property_image" type="file" accept="image/*" class="block mt-1 w-full" required />
                         <x-input-error :messages="$errors->get('property_image')" class="mt-2" />
                     </div>
