@@ -10,11 +10,20 @@ use Illuminate\Support\Facades\Storage;
 
 class PropertyController extends Controller
 {
+
+    public function home()
+    {
+        $properties = Property::latest()->take(6)->get();
+
+        return view('welcome', compact('properties'));
+    }
+
+
     public function dashboard(Request $request)
     {
         $properties = $request->user()->properties()->latest()->get();
 
-        
+
 
         return view('dashboard', compact('properties'));
     }
@@ -23,7 +32,9 @@ class PropertyController extends Controller
      */
     public function index()
     {
-        //
+        $properties = Property::with('user')->latest()->paginate(9);
+
+        return view('properties.index', compact('properties'));
     }
 
     /**
