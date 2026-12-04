@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Property;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -11,9 +12,11 @@ class PropertyController extends Controller
 {
     public function home()
     {
-        $properties = Property::latest()->take(6)->get();
+        $properties = Property::with('user')->latest()->paginate(6);
+        $listingCount = Property::count();
+        $userCount = User::count();
 
-        return view('welcome', compact('properties'));
+        return view('welcome', compact('properties', 'listingCount', 'userCount'));
     }
 
     public function dashboard(Request $request)
