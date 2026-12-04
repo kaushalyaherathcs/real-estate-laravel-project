@@ -66,18 +66,22 @@
                         <p>LKR {{ number_format($property->price) }}</p>
                         <p>{{ $property->created_at->format('Y-m-d') }}</p>
 
-                        <form action="{{ route('properties.destroy', $property) }}" method="POST"
-                            onsubmit="return confirm('Are you sure you want to delete this listing?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="text-red-600 hover:underline">Delete</button>
-                        </form>
+                        <div class="flex items-center gap-4 mt-1">
+                            <a href="{{ route('properties.edit', $property) }}" class="text-blue-600 hover:underline">Edit</a>
+
+                            <form action="{{ route('properties.destroy', $property) }}" method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this listing?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
                 @empty
                 <p>You have no listings yet.</p>
                 @endforelse
-                
+
 
             </div>
         </div>
