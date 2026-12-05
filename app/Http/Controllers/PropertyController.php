@@ -12,18 +12,24 @@ class PropertyController extends Controller
 {
     public function home()
     {
-        $properties = Property::with('user')->latest()->paginate(6);
-        $listingCount = Property::count();
-        $userCount = User::count();
-
-        return view('welcome', compact('properties', 'listingCount', 'userCount'));
+        return view('welcome', [
+            'properties'   => Property::with('user')->latest()->paginate(6),
+            'featured'     => Property::latest()->first(),
+            'listingCount' => Property::count(),
+            'userCount'    => User::count(),
+        ]);
     }
 
     public function dashboard(Request $request)
     {
         $properties = $request->user()->properties()->latest()->get();
 
-        return view('dashboard', compact('properties'));
+        return view('dashboard', [
+            'properties'   => $properties,
+            'listingCount' => $properties->count(),
+            'totalValue'   => $properties->sum('price'),
+            'latest'       => $properties->first()?->created_at,
+        ]);
     }
 
     public function index()
