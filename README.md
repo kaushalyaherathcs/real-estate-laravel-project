@@ -38,7 +38,10 @@ The application uses two primary relational tables with a **One-to-Many (`1:N`)*
 - **`properties`** (`id`, `user_id` FK → `users.id`, `title`, `property_image`, `description`, `location`, `price`, `contact_number`, `created_at`, `updated_at`)
 
 
-## Developed by - ([@kaushalyaherathcs](https://github.com/kaushalyaherathcs)).<br>
+## 👤 Developer
+
+Developed by ([@kaushalyaherathcs](https://github.com/kaushalyaherathcs)).<br>
+all right received
 
 ## 📄 License
 
