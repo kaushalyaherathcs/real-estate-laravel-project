@@ -118,12 +118,6 @@ routes/
 
 ---
 
-## Credits
-
-- [Laravel](https://laravel.com) and [Laravel Breeze](https://github.com/laravel/breeze)
-
----
-
 ## Developer
 
 Developed by [@kaushalyaherathcs](https://github.com/kaushalyaherathcs).
